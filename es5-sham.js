@@ -28,6 +28,7 @@
         root.returnExports = factory(); // eslint-disable-line no-param-reassign
     }
 }(this, function () {
+    'use strict';
 
     var call = Function.call;
     var prototypeOfObject = Object.prototype;
@@ -67,7 +68,7 @@
         Object.getPrototypeOf = function getPrototypeOf(object) {
             // eslint-disable-next-line no-proto
             var proto = object.__proto__;
-            if (proto || proto == null) { // `undefined` is for pre-proto browsers
+            if (proto !== undefined && proto !== null) { // `undefined` is for pre-proto browsers
                 return proto;
             } else if (toStr(object.constructor) === '[object Function]') {
                 return object.constructor.prototype;
@@ -115,7 +116,7 @@
 
             // make a valiant attempt to use the real getOwnPropertyDescriptor
             // for I8's DOM elements.
-            if (getOwnPropertyDescriptorFallback) {
+            if (getOwnPropertyDescriptorFallback && typeof getOwnPropertyDescriptorFallback === 'function') {
                 try {
                     return getOwnPropertyDescriptorFallback.call(Object, object, property);
                 } catch (exception) {
