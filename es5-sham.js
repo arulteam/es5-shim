@@ -28,6 +28,7 @@
         root.returnExports = factory(); // eslint-disable-line no-param-reassign
     }
 }(this, function () {
+    'use strict';
 
     var call = Function.call;
     var prototypeOfObject = Object.prototype;
