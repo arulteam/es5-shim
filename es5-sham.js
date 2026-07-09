@@ -115,7 +115,7 @@
 
             // make a valiant attempt to use the real getOwnPropertyDescriptor
             // for I8's DOM elements.
-            if (getOwnPropertyDescriptorFallback) {
+            if (getOwnPropertyDescriptorFallback && typeof getOwnPropertyDescriptorFallback === 'function') {
                 try {
                     return getOwnPropertyDescriptorFallback.call(Object, object, property);
                 } catch (exception) {
