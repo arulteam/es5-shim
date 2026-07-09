@@ -1,5 +1,6 @@
 {
     "name": "es5-shim",
+    "version": "4.6.7",
     "main": "es5-shim.js",
     "repository": {
         "type": "git",
